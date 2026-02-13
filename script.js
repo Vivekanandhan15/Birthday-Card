@@ -25,50 +25,68 @@ const AudioEngine = {
 
 function toggleMusic() {
     AudioEngine.init(); AudioEngine.isMuted = !AudioEngine.isMuted;
-    const ic = document.getElementById('musicIcon'); if (ic) { ic.setAttribute('data-lucide', AudioEngine.isMuted ? 'volume-x' : 'volume-2'); lucide.createIcons(); }
+    const ic = document.querySelectorAll('#musicIcon'); ic.forEach(i => { i.setAttribute('data-lucide', AudioEngine.isMuted ? 'volume-x' : 'volume-2'); });
+    lucide.createIcons();
     if (!AudioEngine.isMuted) AudioEngine.playHappy();
 }
 
-// --- CURSOR & TRAIL ---
+// --- FLOATING IMAGES BACKGROUND ---
+const bgImages = [
+    'WhatsApp Image 2026-02-13 at 10.22.09.jpeg',
+    'WhatsApp Image 2026-02-13 at 10.27.08 (1).jpeg',
+    'WhatsApp Image 2026-02-13 at 10.27.08 (2).jpeg',
+    'WhatsApp Image 2026-02-13 at 10.27.08.jpeg'
+];
+
+function createFloatingImage() {
+    const c = document.getElementById('floatingBubbles'); if (!c || c.childElementCount > 5) return;
+    const img = document.createElement('img');
+    img.src = bgImages[Math.floor(Math.random() * bgImages.length)];
+    img.className = 'floating-img';
+    img.style.left = Math.random() * 90 + '%';
+    img.style.setProperty('--duration', Math.random() * 8 + 12 + 's');
+    c.appendChild(img);
+    setTimeout(() => img.remove(), 20000);
+}
+setInterval(createFloatingImage, 5000);
+
+// --- ZERO-LAG CURSOR ---
 const cursor = document.getElementById('magicCursor');
 const trailContainer = document.getElementById('cursorTrail');
 const trailDots = [];
-const trailLength = 8;
+const trailLength = 5;
 
 if (trailContainer) {
     for (let i = 0; i < trailLength; i++) {
-        const d = document.createElement('div');
-        d.className = 'trail-dot';
-        trailContainer.appendChild(d);
-        trailDots.push({ el: d, x: 0, y: 0 });
+        const d = document.createElement('div'); d.className = 'trail-dot';
+        trailContainer.appendChild(d); trailDots.push({ el: d, x: 0, y: 0 });
     }
 }
 
-window.addEventListener('mousemove', (e) => {
-    if (cursor) gsap.set(cursor, { x: e.clientX, y: e.clientY, xPercent: -50, yPercent: -50 });
+let mx = 0, my = 0;
+window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+
+function updateCursor() {
+    if (cursor) gsap.set(cursor, { x: mx, y: my, xPercent: -50, yPercent: -50, force3D: true });
     trailDots.forEach((dot, i) => {
-        const next = trailDots[i + 1] || { x: e.clientX, y: e.clientY };
-        dot.x += (next.x - dot.x) * 0.35;
-        dot.y += (next.y - dot.y) * 0.35;
-        gsap.set(dot.el, { x: dot.x, y: dot.y, xPercent: -50, yPercent: -50, scale: 1 - i / trailLength });
+        const next = trailDots[i + 1] || { x: mx, y: my };
+        dot.x += (next.x - dot.x) * 0.45;
+        dot.y += (next.y - dot.y) * 0.45;
+        gsap.set(dot.el, { x: dot.x, y: dot.y, xPercent: -50, yPercent: -50, scale: 1 - i / (trailLength + 2), force3D: true });
     });
-});
+    requestAnimationFrame(updateCursor);
+}
+requestAnimationFrame(updateCursor);
 
 window.addEventListener('mousedown', () => gsap.to(cursor, { scale: 1.5, duration: 0.2 }));
 window.addEventListener('mouseup', () => gsap.to(cursor, { scale: 1, duration: 0.2 }));
 
 // --- CORE FLOW ---
-let recipientName = "Favorite Person";
-function setRecipientName() {
-    const i = document.getElementById('recipientNameInput');
-    if (i && i.value.trim()) {
-        AudioEngine.init(); recipientName = i.value.trim();
-        document.querySelectorAll('.recipient-name-display').forEach(el => el.innerText = recipientName);
-        document.querySelectorAll('.recipient-name-text').forEach(el => el.innerText = recipientName);
-        document.getElementById('nameRequestModal').classList.remove('active');
-        AudioEngine.playSuccess();
-    } else alert("Name? ❤️");
-}
+let recipientName = "Anisha Fathima";
+window.addEventListener('load', () => {
+    document.querySelectorAll('.recipient-name-display').forEach(el => el.innerText = recipientName);
+    document.querySelectorAll('.recipient-name-text').forEach(el => el.innerText = recipientName);
+});
 
 function scrollToSection(id) {
     const el = document.getElementById(id);
@@ -97,8 +115,7 @@ function initRunaway() {
     const b = document.getElementById('runawayBtn'); const a = document.getElementById('runawayArea');
     if (!b || !a) return; b.attempts = 0;
     b.onmouseover = () => {
-        AudioEngine.init();
-        const x = Math.random() * (a.offsetWidth - b.offsetWidth);
+        AudioEngine.init(); const x = Math.random() * (a.offsetWidth - b.offsetWidth);
         const y = Math.random() * (a.offsetHeight - b.offsetHeight);
         gsap.to(b, { left: x, top: y, duration: 0.2 }); b.attempts++;
         if (b.attempts > 4) { b.innerText = "Catch Me! ❤️"; b.onmouseover = null; }
@@ -108,7 +125,7 @@ function initRunaway() {
 
 let cInt = null;
 function initCatcher() {
-    if (cInt) clearInterval(cInt); let ct = 0; const a = document.getElementById('heartCatcher');
+    if (cInt) clearInterval(cInt); let ct = 0; const a = document.getElementById('heartCatcher'); a.innerHTML = '<div class="heart-counter">Hearts: <span id="heartCount">0</span>/5</div>';
     cInt = setInterval(() => {
         if (ct >= 5) { clearInterval(cInt); showStage(3); return; }
         const h = document.createElement('div'); h.className = 'target-heart'; h.innerHTML = '❤️';
@@ -163,7 +180,7 @@ function initLetter() {
 }
 
 function typeWrite() {
-    const m = `Happy Birthday! You're one in a million! ❤️`;
+    const m = `Happy Birthday, Anisha Fathima! ❤️`;
     const b = document.getElementById('handwrittenMessage'); if (!b) return;
     let idx = 0; b.innerHTML = '';
     const it = setInterval(() => {
@@ -174,19 +191,40 @@ function typeWrite() {
 
 function showFinalGift() {
     document.getElementById('giftModal').classList.add('active');
-    // Reset lid position just in case
-    const lid = document.getElementById('giftLid');
-    if (lid) gsap.set(lid, { transform: "rotateX(90deg) translateZ(100px)" });
-    document.getElementById('giftBox').onclick = grandFinale;
+    const box = document.getElementById('giftBox');
+    if (box) box.classList.remove('open');
+    document.getElementById('proclamationContainer').classList.add('hidden');
+    document.getElementById('giftMessage').classList.add('hidden');
+    if (box) box.onclick = grandFinale;
 }
 
 function grandFinale() {
-    const lid = document.getElementById('giftLid'); AudioEngine.init(); AudioEngine.playSuccess();
-    if (lid) gsap.to(lid, { transform: "rotateX(-140deg) translateZ(100px)", duration: 1.2, ease: "back.out(1.5)" });
+    const box = document.getElementById('giftBox'); if (!box) return;
+    AudioEngine.init(); AudioEngine.playSuccess();
+
+    // 1. OPEN THE BOX
+    box.classList.add('open');
+
+    // 2. SHOW CONTENT WITH HIGH-END REVEAL
     setTimeout(() => {
-        document.getElementById('proclamationContainer').classList.remove('hidden');
-        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
-        document.getElementById('giftMessage').classList.remove('hidden');
+        const proc = document.getElementById('proclamationContainer');
+        if (proc) {
+            proc.classList.remove('hidden');
+            // GSAP handles the secondary animation from the absolute center
+            gsap.fromTo(proc,
+                { scale: 1, opacity: 0, y: 150, rotateX: 45, xPercent: -50, yPercent: -50 },
+                { opacity: 1, y: 0, rotateX: 0, duration: 1.5, ease: "back.out(1.2)" }
+            );
+        }
+
+        confetti({ particleCount: 150, spread: 80, origin: { y: 0.7 } });
+
+        const msg = document.getElementById('giftMessage');
+        if (msg) {
+            msg.classList.remove('hidden');
+            gsap.from(msg, { opacity: 0, y: 20, delay: 1, duration: 1 });
+        }
     }, 1000);
 }
+
 function closeGift() { document.getElementById('giftModal').classList.remove('active'); }

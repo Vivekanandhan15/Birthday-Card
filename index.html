@@ -13,6 +13,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="game_styles.css">
+    <link rel="stylesheet" href="gallery_styles.css">
 </head>
 
 <body>
@@ -23,30 +24,13 @@
     <!-- Canvas for Particles -->
     <canvas id="particleCanvas"></canvas>
 
-    <!-- Audio Controls -->
-    <div class="audio-controls">
-        <button id="musicToggle" class="btn-audio" onclick="toggleMusic()">
-            <i data-lucide="volume-x" id="musicIcon"></i>
-        </button>
-    </div>
-
-    <!-- Name Request Modal -->
-    <div id="nameRequestModal" class="modal active">
-        <div class="modal-content glass-container name-modal">
-            <h2 class="section-title neon-text">Who are we celebrating?</h2>
-            <p>Please enter your favorite person's name to begin the magic.</p>
-            <input type="text" id="recipientNameInput" placeholder="Enter Name..." class="name-input">
-            <button class="btn btn-primary" onclick="setRecipientName()">Start Celebration</button>
-        </div>
-    </div>
-
     <main>
         <!-- Hero Section -->
         <section id="hero" class="hero">
             <div class="container text-center">
                 <div class="badge parallax-element" data-gsap="fade-up">A Special Day for Someone Special</div>
                 <h1 class="title parallax-element" data-gsap="fade-up" data-delay="0.2">
-                    Happy Birthday, <br><span class="highlight recipient-name-display text-glow">Favorite Person</span>
+                    Happy Birthday, <br><span class="highlight recipient-name-display text-glow">Anisha Fathima</span>
                 </h1>
                 <p class="subtitle parallax-element" data-gsap="fade-up" data-delay="0.4">
                     Ready for the most creative and lovely surprise of your life?
@@ -61,7 +45,7 @@
         <!-- Message Section -->
         <section id="message" class="section glass-section">
             <div class="container glass-container" data-gsap="scroll-fade">
-                <h2 class="section-title">My Dearest <span class="recipient-name-display"></span></h2>
+                <h2 class="section-title">My Dearest <span class="recipient-name-display">Anisha Fathima</span></h2>
                 <div class="message-content">
                     <p>On this beautiful day, I wanted to create something as unique and wonderful as you are. You've
                         always been the source of so much joy in my life, and today is all about celebrating the
@@ -132,6 +116,27 @@
                     <div class="map-overlay">
                         <div class="live-indicator"><span class="pulse"></span> LIVE CELEBRATION</div>
                         <div id="recentWish" class="recent-wish">Sending love from Paris...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Shared Memories Gallery -->
+        <section id="gallery" class="section gallery-section">
+            <div class="container">
+                <h2 class="section-title neon-text">Our Shared Memories</h2>
+                <div class="memory-grid">
+                    <div class="memory-card-photo" data-gsap="fade-up">
+                        <img src="WhatsApp Image 2026-02-13 at 10.22.09.jpeg" alt="Special Memory 1">
+                    </div>
+                    <div class="memory-card-photo" data-gsap="fade-up" data-delay="0.2">
+                        <img src="WhatsApp Image 2026-02-13 at 10.27.08 (1).jpeg" alt="Special Memory 2">
+                    </div>
+                    <div class="memory-card-photo" data-gsap="fade-up" data-delay="0.4">
+                        <img src="WhatsApp Image 2026-02-13 at 10.27.08 (2).jpeg" alt="Special Memory 3">
+                    </div>
+                    <div class="memory-card-photo" data-gsap="fade-up" data-delay="0.6">
+                        <img src="WhatsApp Image 2026-02-13 at 10.27.08.jpeg" alt="Special Memory 4">
                     </div>
                 </div>
             </div>
