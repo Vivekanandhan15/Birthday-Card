@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="custom-cursor-active">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcendent Birthday Celebration | For My Favorite Person</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game_styles.css">
+</head>
+
+<body>
+    <!-- Magic Cursor -->
+    <div id="magicCursor" class="magic-cursor"></div>
+    <div id="cursorTrail" class="cursor-trail"></div>
+
+    <!-- Canvas for Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button id="musicToggle" class="btn-audio" onclick="toggleMusic()">
+            <i data-lucide="volume-x" id="musicIcon"></i>
+        </button>
+    </div>
+
+    <!-- Name Request Modal -->
+    <div id="nameRequestModal" class="modal active">
+        <div class="modal-content glass-container name-modal">
+            <h2 class="section-title neon-text">Who are we celebrating?</h2>
+            <p>Please enter your favorite person's name to begin the magic.</p>
+            <input type="text" id="recipientNameInput" placeholder="Enter Name..." class="name-input">
+            <button class="btn btn-primary" onclick="setRecipientName()">Start Celebration</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container text-center">
+                <div class="badge parallax-element" data-gsap="fade-up">A Special Day for Someone Special</div>
+                <h1 class="title parallax-element" data-gsap="fade-up" data-delay="0.2">
+                    Happy Birthday, <br><span class="highlight recipient-name-display text-glow">Favorite Person</span>
+                </h1>
+                <p class="subtitle parallax-element" data-gsap="fade-up" data-delay="0.4">
+                    Ready for the most creative and lovely surprise of your life?
+                </p>
+                <div class="cta-group" data-gsap="fade-up" data-delay="0.6">
+                    <button class="btn btn-secondary" onclick="scrollToSection('message')">Read My Message</button>
+                    <button class="btn btn-primary" onclick="showDisclaimer()">Unlock Birthday Surprise</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Section -->
+        <section id="message" class="section glass-section">
+            <div class="container glass-container" data-gsap="scroll-fade">
+                <h2 class="section-title">My Dearest <span class="recipient-name-display"></span></h2>
+                <div class="message-content">
+                    <p>On this beautiful day, I wanted to create something as unique and wonderful as you are. You've
+                        always been the source of so much joy in my life, and today is all about celebrating the
+                        incredible person you've become.</p>
+                    <p>This website is a journey through a few "trials" (because you love a good challenge!) leading to
+                        a secret surprise just for you. Take your time, enjoy the magic, and remember how much you are
+                        loved.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scavenger Hunt / Trials -->
+        <section id="hunt" class="section hunt-section">
+            <div class="container">
+                <h2 class="section-title">The Quest for Greatness</h2>
+                <div class="hunt-wrapper glass-container" data-gsap="scroll-up">
+                    <div id="huntStage1" class="hunt-stage">
+                        <h3>Trial 1: The Runaway Promise</h3>
+                        <p>To receive your gift, you must first accept the "Contract of Infinite Happiness".</p>
+                        <div id="runawayArea" class="game-area">
+                            <button id="runawayBtn" class="btn btn-primary">Accept My Gift</button>
+                        </div>
+                    </div>
+
+                    <div id="huntStage2" class="hunt-stage hidden-stage">
+                        <h3>Trial 2: The Heart of Gold</h3>
+                        <p>Catch 5 floating hearts to prove your focus!</p>
+                        <div id="heartCatcher" class="game-area">
+                            <div class="heart-counter">Hearts: <span id="heartCount">0</span>/5</div>
+                        </div>
+                    </div>
+
+                    <div id="huntStage3" class="hunt-stage hidden-stage">
+                        <h3>Trial 3: The System Overload</h3>
+                        <div class="error-card">
+                            <i data-lucide="alert-triangle" class="icon-warning"></i>
+                            <h4>CRITICAL ERROR</h4>
+                            <p>System detected an overload of "Awesomeness" from <span
+                                    class="recipient-name-text">you</span>. Please confirm <span
+                                    class="recipient-name-text">you</span> are indeed this amazing to continue.</p>
+                            <button class="btn btn-secondary" onclick="confirmAwesomeness()">Yes, I am Amazing</button>
+                        </div>
+                    </div>
+
+                    <div id="huntStage4" class="hunt-stage hidden-stage">
+                        <h3>Trial 4: The Love Quiz</h3>
+                        <div id="quizContainer" class="quiz-container">
+                            <p id="quizQuestion"></p>
+                            <div id="quizOptions" class="quiz-options"></div>
+                        </div>
+                    </div>
+
+                    <div id="huntStage5" class="hunt-stage hidden-stage">
+                        <h3>Trial 5: The Memory Match</h3>
+                        <p>Find all matching pairs to unlock the secret letter!</p>
+                        <div id="memoryGrid" class="memory-grid-game"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Celebration Map -->
+        <section id="globalWishes" class="section map-section">
+            <div class="container">
+                <h2 class="section-title">Wishes from Around the World</h2>
+                <div class="map-wrapper glass-container">
+                    <div id="worldMap" class="world-map"></div>
+                    <div class="map-overlay">
+                        <div class="live-indicator"><span class="pulse"></span> LIVE CELEBRATION</div>
+                        <div id="recentWish" class="recent-wish">Sending love from Paris...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section id="secretLetter" class="section letter-section">
+            <div class="container text-center">
+                <h2 class="section-title">A Special Surprise</h2>
+                <div class="envelope-wrapper parallax-element" id="envelope">
+                    <div class="wax-seal" id="waxSeal">
+                        <span class="seal-inner">❤️</span>
+                    </div>
+                    <div class="envelope-flap"></div>
+                    <div class="letter-paper">
+                        <div class="handwritten" id="handwrittenMessage"></div>
+                        <div class="pen-cursor"></div>
+                    </div>
+                </div>
+                <div id="finalCta" class="cta-group hidden">
+                    <button class="btn btn-primary" onclick="showFinalGift()">Open Your Real Gift</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="disclaimerModal" class="modal">
+        <div class="modal-content glass-container disclaimer-card">
+            <i data-lucide="scroll" class="icon-disclaimer"></i>
+            <h2>Legal Disclaimer of Love</h2>
+            <div class="disclaimer-text">
+                <p>By clicking "Proceed", you acknowledge that:</p>
+                <ul>
+                    <li>You are legally obligated to have the best birthday ever.</li>
+                    <li>Your laugh is officially classified as a global treasure.</li>
+                    <li>Attempts to be "less cute" will be met with immediate resistance.</li>
+                    <li>I am 100% right about how amazing you are (No appeals allowed).</li>
+                </ul>
+            </div>
+            <div class="cta-group">
+                <button class="btn btn-secondary" onclick="closeDisclaimer()">Wait, what?</button>
+                <button class="btn btn-primary" onclick="startHunt()">I Agree (Obviously)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gift Modal -->
+    <div id="giftModal" class="modal">
+        <div class="modal-content glass-container gift-modal-content">
+            <div id="proclamationContainer" class="hidden">
+                <div class="proclamation-scroll">
+                    <h2 class="proclamation-title">Royal Proclamation</h2>
+                    <p class="proclamation-text">
+                        By decree of the Heart, <br>
+                        <span class="highlight recipient-name-display">Our Favorite Person</span><br>
+                        is hereby officially declared as the single most <br>
+                        amazing, lovable, and precious human on this planet.
+                    </p>
+                    <p class="proclamation-footer">Certified on this day: 2026-02-13</p>
+                </div>
+            </div>
+
+            <div class="gift-box-wrapper" id="giftBoxWrapper">
+                <div class="gift-3d-scene">
+                    <div class="gift-box-3d" id="giftBox">
+                        <div class="face front"></div>
+                        <div class="face back"></div>
+                        <div class="face left"></div>
+                        <div class="face right"></div>
+                        <div class="face top" id="giftLid"></div>
+                        <div class="face bottom"></div>
+                        <div class="ribbon-vertical"></div>
+                        <div class="ribbon-horizontal"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="giftMessage" class="hidden">
+                <h3>The Grand Surprise! 🎊</h3>
+                <p>Happy Birthday, <span class="recipient-name-display"></span>! Wishing you the most magical day filled
+                    with love and laughter!</p>
+                <button class="btn btn-primary" onclick="closeGift()">Best Birthday Ever!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meme Magic Gallery -->
+    <div id="memeGallery" class="meme-gallery hidden"></div>
+    <div id="floatingBubbles"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
